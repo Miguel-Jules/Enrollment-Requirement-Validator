@@ -1,0 +1,15 @@
+ID,Scenario,Expected,Actual,Result
+I01,Unauthenticated case list,401,401,PASS
+I02,Cross-account read forbidden,403,403,PASS
+I03,Student verification forbidden,403,403,PASS
+I04,Reject unsupported checklist item,400,400,PASS
+I05,Reject a 33-character reference,400,400,PASS
+I06,Accept a 32-character reference,Needs correction,Needs correction,PASS
+I07,Identical retry preserves event count,1,1,PASS
+I08,Clear pending jobs after correction,"['Cancelled', 'Cancelled']","['Cancelled', 'Cancelled']",PASS
+I09,Reviewer returns case for correction,Returned,Returned,PASS
+I10,Reviewer verifies corrected submission,Complete,Complete,PASS
+I11,Completed checklist is locked,409,409,PASS
+I12,Locked SQLite write returns controlled unavailable response,503,503,PASS
+I13,Service responds after storage lock is released,200,200,PASS
+I14,Verified state survives backend restart,Complete,Complete,PASS

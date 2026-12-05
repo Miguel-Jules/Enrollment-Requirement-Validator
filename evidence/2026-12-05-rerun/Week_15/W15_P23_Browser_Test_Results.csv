@@ -1,0 +1,5 @@
+ID,Scenario,Expected,Actual,Result
+UI01,Invalid reference format,Client validation shown,Client validation shown,PASS
+UI02,Incomplete submission,Deficiency displayed,Deficiency displayed,PASS
+UI03,Reviewer and student completion,Both display complete,Both display complete,PASS
+UI04,Network interruption and refresh,Error then successful refresh,Error then successful refresh,PASS
