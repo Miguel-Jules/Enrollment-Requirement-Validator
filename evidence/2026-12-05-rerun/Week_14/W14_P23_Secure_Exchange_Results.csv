@@ -1,0 +1,6 @@
+ID,Scenario,Expected,Actual,Result
+S01,Trusted loopback TLS and SQLite health,"{'status': 'ok', 'storage': 'SQLite', 'transport': 'HTTPS'}","{'status': 'ok', 'storage': 'SQLite', 'transport': 'HTTPS'}",PASS
+S02,Authenticated student reads own case,200,200,PASS
+S03,Altered token rejected,401,401,PASS
+S04,Expired token rejected,401,401,PASS
+S05,SQLite stores session digest and salted password hash,True,True,PASS
