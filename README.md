@@ -21,7 +21,7 @@ The ZIP includes the compiled website under `build/web`. You can run that versio
 
 ## Edit and rebuild Flutter
 
-Install the Flutter SDK and the Flutter and Python extensions in VS Code. The project was built using Flutter 3.50.2.
+Install the Flutter SDK and the Flutter and Python extensions in VS Code. The repaired project is verified with Flutter 3.47.8 and Dart 3.13.7.
 
 ```powershell
 flutter pub get
@@ -73,6 +73,14 @@ Use **https://127.0.0.1:8093** with a certificate that includes the loopback IP 
 | `tools/capture_browser.py` | Playwright browser verification and genuine PNG captures |
 
 Rerun the API checks from the project root with `py -3 tools/verify.py evidence-replay` (OpenSSL must be on PATH). To reproduce browser evidence, install the Python Playwright package, build the web app, and run `py -3 tools/capture_browser.py evidence-replay --chromium "C:\path\to\chrome.exe"`. Use a separate output folder when rerunning evidence.
+
+## White-screen repair and weekly versions
+
+The Windows server previously returned JavaScript as `text/plain`; browsers blocked it because `X-Content-Type-Options: nosniff` was enabled. The server now explicitly serves JavaScript as `application/javascript` and WASM as `application/wasm`. Restart the Python server after updating, then refresh the browser. The startup page now shows loading and retry guidance if Flutter cannot start.
+
+Run `py -3 tools/test_static_host.py` to reproduce the MIME regression check. The existing SQLite database stays in ignored `backend/local/` and is preserved across updates. Back it up before intentional data changes; never commit it.
+
+The [weekly milestone notes](docs/Release_Plan.md) map Week 13–18 requirements to six local version tags. The [evidence index](docs/Evidence_Index.md) links the actual December 5, 2026 checks. Tags and commits use real creation times; they do not represent earlier weekly submissions. GitHub publication requires the destination repository and authenticated write access.
 
 ## Scope and attribution
 

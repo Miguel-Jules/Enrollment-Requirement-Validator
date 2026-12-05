@@ -1,0 +1,5 @@
+ID,Scenario,Expected,Actual,Result
+U01,Student submits and sees missing items,Specific deficiency notice,Specific deficiency notice,PASS
+U02,Student corrects missing items,Ready for review,Ready for review,PASS
+U03,Reviewer verifies; student sees completion,Complete in both roles,Complete in both roles,PASS
+U04,Student checks status at 390 px,Completion visible in mobile viewport,Completion visible in mobile viewport,PASS
