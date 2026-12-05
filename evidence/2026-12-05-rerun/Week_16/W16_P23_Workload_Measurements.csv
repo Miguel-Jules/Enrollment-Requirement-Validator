@@ -1,0 +1,3 @@
+workload,workers,requests,seconds,mean_ms,p95_ms,requests_per_second,errors,rss_before_mib,rss_after_mib,cpu_seconds
+ordinary,2,40,0.3091,15.16,29.72,129.43,0,,,
+peak simulation,10,160,0.1402,8.58,18.92,1141.3,0,,,

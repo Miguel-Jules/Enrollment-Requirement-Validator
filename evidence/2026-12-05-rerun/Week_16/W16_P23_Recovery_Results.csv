@@ -1,0 +1,4 @@
+ID,Scenario,Expected,Actual,Result
+P01,Health check before restart,200,200,PASS
+P02,Health check on restored backup,200,200,PASS
+P03,Restored case matches backup point,Ready for review,Ready for review,PASS
