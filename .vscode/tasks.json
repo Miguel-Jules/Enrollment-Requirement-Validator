@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Project 23: Run local website",
+      "type": "process",
+      "command": "python",
+      "windows": { "command": "py", "args": ["-3", "backend/server.py"] },
+      "args": ["backend/server.py"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Project 23: Build Flutter Web",
+      "type": "shell",
+      "command": "flutter",
+      "args": ["build", "web", "--no-web-resources-cdn"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Enrollment Requirement Validator">
+  <meta name="theme-color" content="#122b2a">
+  <title>Enrollment Requirement Validator</title>
+</head>
+<body>
+  <div id="startup" role="status" style="max-width:560px;margin:15vh auto;padding:24px;font:16px/1.6 system-ui;color:#122d2a">
+    <h1>Enrollment Requirement Validator</h1>
+    <p id="startup-message">Loading your enrollment workspace…</p>
+    <p id="startup-help" hidden>Refresh this page. If it still cannot load, restart the Python server and check that the compiled web files are present.</p>
+    <button id="startup-retry" hidden onclick="location.reload()">Try again</button>
+    <noscript>Enable JavaScript to use the enrollment workspace.</noscript>
+  </div>
+  <script>
+    function startupFailed() {
+      if (!document.getElementById('startup')) return;
+      document.getElementById('startup-message').textContent = 'The workspace could not finish loading.';
+      document.getElementById('startup-help').hidden = false;
+      document.getElementById('startup-retry').hidden = false;
+    }
+    window.addEventListener('flutter-first-frame', function () {
+      document.getElementById('startup')?.remove();
+    });
+    window.addEventListener('error', startupFailed);
+    window.addEventListener('unhandledrejection', startupFailed);
+    setTimeout(startupFailed, 30000);
+  </script>
+  <script src="flutter_bootstrap.js" async onerror="startupFailed()"></script>
+</body>
+</html>

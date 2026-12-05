@@ -1,0 +1,31 @@
+PRAGMA journal_mode = WAL;
+CREATE TABLE IF NOT EXISTS users(
+  id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, name TEXT NOT NULL,
+  role TEXT NOT NULL CHECK(role IN ('student','reviewer')), password TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessions(
+  token TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), expires INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS requirements(
+  code TEXT PRIMARY KEY, title TEXT NOT NULL, description TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS cases(
+  id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL UNIQUE REFERENCES users(id),
+  status TEXT NOT NULL DEFAULT 'Draft', deadline INTEGER NOT NULL, feedback TEXT
+);
+CREATE TABLE IF NOT EXISTS items(
+  case_id INTEGER NOT NULL REFERENCES cases(id), code TEXT NOT NULL REFERENCES requirements(code),
+  value TEXT NOT NULL, PRIMARY KEY(case_id,code)
+);
+CREATE TABLE IF NOT EXISTS jobs(
+  id INTEGER PRIMARY KEY, case_id INTEGER NOT NULL REFERENCES cases(id), kind TEXT NOT NULL,
+  due INTEGER NOT NULL, attempts INTEGER NOT NULL DEFAULT 0,
+  state TEXT NOT NULL DEFAULT 'Pending', mode TEXT NOT NULL DEFAULT 'normal',
+  UNIQUE(case_id,kind)
+);
+CREATE INDEX IF NOT EXISTS jobs_work ON jobs(state,due);
+CREATE TABLE IF NOT EXISTS events(
+  id INTEGER PRIMARY KEY, case_id INTEGER NOT NULL REFERENCES cases(id), at INTEGER NOT NULL,
+  action TEXT NOT NULL, message TEXT NOT NULL, actor TEXT NOT NULL,
+  job_id INTEGER REFERENCES jobs(id), attempt INTEGER
+);

@@ -1,0 +1,235 @@
+openapi: 3.1.0
+info:
+  title: Enrollment Requirement Validator API
+  version: 1.0.0
+  description: Project 23 local prototype with fictional requirements and accounts.
+servers:
+  - url: http://127.0.0.1:8093/api
+    description: Loopback development
+  - url: https://127.0.0.1:8093/api
+    description: Loopback TLS with a trusted local certificate
+security:
+  - bearer: []
+paths:
+  /health:
+    get:
+      operationId: health
+      security: []
+      responses:
+        '200':
+          description: Service and SQLite available
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: {const: ok}
+                  storage: {const: SQLite}
+                  transport: {enum: [HTTPS, HTTP loopback]}
+        '503': {$ref: '#/components/responses/Error'}
+  /session:
+    post:
+      operationId: signIn
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: {type: string, minLength: 1, maxLength: 40}
+                password: {type: string, minLength: 1, maxLength: 128, format: password}
+      responses:
+        '200':
+          description: Local session created
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token, user]
+                properties:
+                  token: {type: string}
+                  user:
+                    type: object
+                    properties:
+                      username: {type: string}
+                      name: {type: string}
+                      role: {enum: [student, reviewer]}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+  /logout:
+    post:
+      operationId: signOut
+      requestBody: {$ref: '#/components/requestBodies/Empty'}
+      responses:
+        '200': {description: Session revoked}
+        '401': {$ref: '#/components/responses/Error'}
+  /cases:
+    get:
+      operationId: listCases
+      responses:
+        '200':
+          description: Cases visible to the authenticated account
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  cases:
+                    type: array
+                    items: {$ref: '#/components/schemas/Case'}
+        '401': {$ref: '#/components/responses/Error'}
+  /cases/{id}:
+    parameters: [{$ref: '#/components/parameters/CaseId'}]
+    get:
+      operationId: readCase
+      responses:
+        '200': {$ref: '#/components/responses/Case'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /cases/{id}/submit:
+    parameters: [{$ref: '#/components/parameters/CaseId'}]
+    post:
+      operationId: submitChecklist
+      description: Student owner only. Omitted references are treated as missing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [items]
+              properties:
+                items:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    application: {$ref: '#/components/schemas/Reference'}
+                    record: {$ref: '#/components/schemas/Reference'}
+                    clearance: {$ref: '#/components/schemas/Reference'}
+      responses:
+        '200': {$ref: '#/components/responses/Case'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /cases/{id}/review:
+    parameters: [{$ref: '#/components/parameters/CaseId'}]
+    post:
+      operationId: reviewChecklist
+      description: Reviewer only. A return decision requires a correction note.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision]
+              properties:
+                decision: {enum: [verify, return]}
+                note: {type: string, maxLength: 200}
+      responses:
+        '200': {$ref: '#/components/responses/Case'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /cases/{id}/manual:
+    parameters: [{$ref: '#/components/parameters/CaseId'}]
+    post:
+      operationId: recordManualFollowUp
+      description: Reviewer only. Transitions an automation job from Manual review to Handled.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [job_id]
+              properties:
+                job_id: {type: integer, minimum: 1}
+      responses:
+        '200': {$ref: '#/components/responses/Case'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer}
+  parameters:
+    CaseId:
+      name: id
+      in: path
+      required: true
+      schema: {type: integer, minimum: 1}
+  requestBodies:
+    Empty:
+      required: true
+      content:
+        application/json:
+          schema: {type: object}
+  responses:
+    Case:
+      description: Current case and audit summary
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Case'}
+    Error:
+      description: Controlled API error
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error: {type: string}
+  schemas:
+    Reference: {type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9-]{2,31}$'}
+    Case:
+      type: object
+      properties:
+        id: {type: integer}
+        student_id: {type: integer}
+        student: {type: string}
+        status: {enum: [Draft, Needs correction, Ready for review, Returned, Complete]}
+        deadline: {type: integer, description: Unix timestamp in seconds}
+        feedback: {type: [string, 'null']}
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              code: {type: string}
+              title: {type: string}
+              description: {type: string}
+              value: {type: [string, 'null']}
+        events:
+          type: array
+          items:
+            type: object
+            properties:
+              at: {type: integer}
+              action: {type: string}
+              message: {type: string}
+              actor: {type: string}
+              job_id: {type: [integer, 'null']}
+              attempt: {type: [integer, 'null']}
+        jobs:
+          type: array
+          description: Reviewer view only
+          items:
+            type: object
+            properties:
+              id: {type: integer}
+              kind: {type: string}
+              due: {type: integer}
+              attempts: {type: integer}
+              state: {type: string}

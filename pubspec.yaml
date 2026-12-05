@@ -1,0 +1,13 @@
+name: enrollment_validator
+description: Project 23 Enrollment Requirement Validator
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: '>=3.13.0 <4.0.0'
+dependencies:
+  http: ^1.2.0
+  material_ui: ^1.12.0
+  flutter:
+    sdk: flutter
+flutter:
+  uses-material-design: true
