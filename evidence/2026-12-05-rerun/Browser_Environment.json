@@ -1,0 +1,10 @@
+{
+  "browser": "Chrome for Testing 158.0.8127.108",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "viewports": [
+    "1380 x 1050",
+    "1380 x 960",
+    "390 x 844"
+  ],
+  "run_type": "Assistant-operated simulated roles and actual screenshot captures from a compiled Flutter Web build."
+}

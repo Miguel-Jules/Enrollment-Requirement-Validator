@@ -1,0 +1,7 @@
+{
+  "loopback_url": "https://127.0.0.1:33141",
+  "protocol": "TLS 1.3",
+  "certificate_issuer": "localhost",
+  "certificate_subject": "localhost",
+  "trust_scope": "Temporary local test certificate fingerprint explicitly trusted for this run."
+}

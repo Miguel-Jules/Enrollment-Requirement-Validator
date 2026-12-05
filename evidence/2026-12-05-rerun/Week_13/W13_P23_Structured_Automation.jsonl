@@ -1,0 +1,8 @@
+{"at": 1796451693, "case_id": 1, "job_id": 1, "kind": "Reminder", "attempt": 1, "event": "retry_scheduled", "state": "Retry scheduled"}
+{"at": 1796451693, "case_id": 2, "job_id": 3, "kind": "Reminder", "attempt": 1, "event": "manual_review", "state": "Manual review"}
+{"at": 1796451695, "case_id": 1, "job_id": 2, "kind": "Deadline escalation", "attempt": 1, "event": "job_delivered", "state": "Delivered"}
+{"at": 1796451695, "case_id": 2, "job_id": 4, "kind": "Deadline escalation", "attempt": 1, "event": "job_delivered", "state": "Delivered"}
+{"at": 1796451697, "case_id": 1, "job_id": 1, "kind": "Reminder", "attempt": 2, "event": "job_recovered", "state": "Delivered"}
+{"at": 1796451699, "case_id": 2, "job_id": 3, "kind": "Reminder", "attempt": 1, "event": "retry_scheduled", "state": "Retry scheduled"}
+{"at": 1796451702, "case_id": 2, "job_id": 3, "kind": "Reminder", "attempt": 2, "event": "retry_scheduled", "state": "Retry scheduled"}
+{"at": 1796451705, "case_id": 2, "job_id": 3, "kind": "Reminder", "attempt": 3, "event": "manual_review", "state": "Manual review"}

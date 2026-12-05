@@ -14,3 +14,7 @@ Repository name: `enrollment-requirement-validator` under `Miguel-Jules`. The re
 Each annotated Git tag identifies a local snapshot. A tag is not a published GitHub Release. After authenticated write access is available, push main and the six tags, then publish releases using the corresponding `docs/weeks/Week_N.md` as notes. Package the final compiled app, backend, source and evidence without local databases, credentials or private keys.
 
 Human tasks: verify repository access, complete genuine contribution/reflection notes, obtain any required course approval and submit via the official platform.
+
+## Publishing after repository access is ready
+
+Install GitHub CLI and authenticate using `gh auth login` (never paste credentials into chat). From the project root, run `py -3 tools/package_release.py`, then `powershell -File tools/publish_releases.ps1 -Repository Miguel-Jules/enrollment-requirement-validator` using the actual repository name. The script pushes without force, creates the six releases from the weekly notes, preserves existing releases, and uploads the final runnable ZIP. It does not schedule future work. The publishing script is syntax-checked locally; remote operations remain untested until access is available.

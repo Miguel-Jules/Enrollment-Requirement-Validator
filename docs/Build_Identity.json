@@ -1,0 +1,12 @@
+{
+  "project": "23 Enrollment Requirement Validator",
+  "label": "Aldrich Miguel",
+  "flutter": "3.47.8",
+  "dart": "3.13.7",
+  "captured_at_utc": "2026-12-05T13:16:57.627282+00:00",
+  "evidence_note": "Current repair build; actual December 5, 2026 verification, not a historical submission.",
+  "flutter_web_sha256": "d7b6c2b8534b8e44bc4c31a667dbcde1c72925af2ad462edc7a8d39ef8a86b06",
+  "backend_source_sha256": "0879810ea252230d0efb860c2224d87408bd9758775ae37d2289f03150e5c141",
+  "sqlite_schema_sha256": "165de0286ac039cf2be40169e37c5963103560a994edef3d3e06c36e0d9645bf",
+  "flutter_source_sha256": "112842e8874dde8931aa47bfc335a01e07f93742833ba4d92d75035cf2b3b9df"
+}

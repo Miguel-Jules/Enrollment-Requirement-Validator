@@ -1,0 +1,50 @@
+[
+  {
+    "at": 1796451697,
+    "action": "verified",
+    "message": "An authorized reviewer verified the checklist.",
+    "actor": "Reviewer",
+    "job_id": null,
+    "attempt": null
+  },
+  {
+    "at": 1796451697,
+    "action": "submitted_for_review",
+    "message": "All required references are present. Verification is pending.",
+    "actor": "Student",
+    "job_id": null,
+    "attempt": null
+  },
+  {
+    "at": 1796451697,
+    "action": "job_recovered",
+    "message": "Reminder: complete the missing checklist items.",
+    "actor": "Automation",
+    "job_id": 1,
+    "attempt": 2
+  },
+  {
+    "at": 1796451695,
+    "action": "job_delivered",
+    "message": "Enrollment deadline passed. Follow-up is requested.",
+    "actor": "Automation",
+    "job_id": 2,
+    "attempt": 1
+  },
+  {
+    "at": 1796451693,
+    "action": "retry_scheduled",
+    "message": "Reminder temporarily unavailable.",
+    "actor": "Automation",
+    "job_id": 1,
+    "attempt": 1
+  },
+  {
+    "at": 1796451691,
+    "action": "deficiency_detected",
+    "message": "Missing: Previous academic record, Enrollment clearance.",
+    "actor": "Validator",
+    "job_id": null,
+    "attempt": null
+  }
+]

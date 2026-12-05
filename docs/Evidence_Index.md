@@ -12,3 +12,7 @@ The authoritative run is `evidence/2026-12-05-rerun/`. Tests ran on December 5, 
 API test IDs: A01?A10 automation; S01?S05 TLS/session protection; I01?I14 integration, validation, ownership and recovery; P01?P03 backup restoration. Browser UI01?UI04 and simulated acceptance U01?U04 have separate CSVs. PNGs capture the actual compiled Flutter workflow. `Run_Environment.json`, `Browser_Environment.json` and `Build_Identity.json` identify the run and build.
 
 The automated checks are not instructor sign-off, stakeholder UAT, historical weekly submissions or evidence of production readiness.
+
+## Final UI build verification
+
+After adding status-specific next-step guidance, browser tests were rerun in `evidence/2026-12-05-final-browser/`. These screenshots and browser result CSVs correspond to the final compiled UI identified in `Build_Identity.json`. The earlier rerun remains the API/automation/performance record and the pre-guidance browser record.

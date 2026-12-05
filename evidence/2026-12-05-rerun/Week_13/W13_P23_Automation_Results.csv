@@ -1,0 +1,11 @@
+ID,Scenario,Expected,Actual,Result
+A01,Detect missing checklist items,Needs correction,Needs correction,PASS
+A02,Schedule reminder and escalation,"['Pending', 'Pending']","['Pending', 'Pending']",PASS
+A03,Case 1 temporary failure recovers and escalation delivers,"['Delivered', 'Delivered']","['Delivered', 'Delivered']",PASS
+A04,Case 1 reminder requires two attempts,2,2,PASS
+A05,Case 2 permanent failure routes to reviewer,"['Manual review', 'Delivered']","['Manual review', 'Delivered']",PASS
+A06,Reviewer records manual follow-up,Handled,Handled,PASS
+A07,Track authorized completion,Complete,Complete,PASS
+A08,Reminder remains pending before its due time,Pending,Pending,PASS
+A09,Persistent temporary failure moves to manual review,"['Manual review', 'Delivered']","['Manual review', 'Delivered']",PASS
+A10,Persistent failure stops at the configured attempt bound,3,3,PASS
